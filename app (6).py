@@ -418,7 +418,8 @@ with tab_mobile:
             pil_img = Image.open(img_file)
             st.image(pil_img, caption="የተነሳው ፎቶ / Captured Image", width=250)
 
-            valid_soil, soil_conf = is_soil_image(pil_img) if not valid_soil:
+            valid_soil, soil_conf = is_soil_image(pil_img) 
+            if not valid_soil:
              st.error("🚫 የተሳሳተ ፎቶ (Not a Soil Image)፦ እባክዎ የእርሻውን አፈር ብቻ በቅርበት አንስተው እንደገና ይሞክሩ።")
              st.stop()
 
