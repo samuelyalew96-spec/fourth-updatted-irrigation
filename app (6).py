@@ -419,15 +419,9 @@ with tab_mobile:
             st.image(pil_img, caption="የተነሳው ፎቶ / Captured Image", width=250)
 
             valid_soil, soil_conf = is_soil_image(pil_img)
-            if not valid_soil:
-                st.error(
-                    "🚫 **የተሳሳተ ፎቶ (Not a Soil Image):** ያስገቡት ፎቶ አፈር አይመስልም (ቅጠል፣ ሰማይ፣ እንስሳ ወይም ሌላ ነገር ሊሆን ይችላል)። "
-                    "እባክዎ የእርሻውን አፈር ብቻ በቅርበት አንስተው እንደገና ይሞክሩ።
-
-"
-                    "**Invalid Image:** Please upload a clear close-up photo of bare soil."
-                )
-                st.stop()
+                    if not valid_soil:
+             st.error("🚫 የተሳሳተ ፎቶ (Not a Soil Image)፦ እባክዎ የእርሻውን አፈር ብቻ በቅርበት አንስተው እንደገና ይሞክሩ።")
+             st.stop()
 
             vision_res = analyze_soil_photo(pil_img)
             soil_key = vision_res["soil_key"]
